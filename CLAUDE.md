@@ -37,7 +37,7 @@
 ## 폴더 구조
 
 - `index.html`: **실제 서비스 화면(v0.14.0부터).** Supabase에 연결(공개용 주소·Publishable 키만 포함, `supabase-js@2.117.0` CDN 고정). 주소 **`https://room.hyunmusic.com/`**(관리자 `https://room.hyunmusic.com/#admin`, 2026-11-03부터 개인 도메인, GitHub Pages + 저장소의 `CNAME` 파일 — 지우지 말 것). **앞으로 화면 수정은 이 파일에 한다.**
-- `version.json`: **새 버전 자동 확인용**(v0.90.0) `{"v":"v1.2.0"}`. 화면이 저장된 복사본 없이 받아 `APP_VERSION`과 다르면 새로 고침(로비 5분마다, 손님은 열 때·다시 볼 때·30분마다, 창이 열려 있거나 입력 중·관리자 화면이면 기다림, 같은 버전으로 10분 안에 두 번 새로 고치지 않음). **배포할 때마다 `APP_VERSION`과 같게.**
+- `version.json`: **새 버전 자동 확인용**(v0.90.0) `{"v":"v1.3.0"}`. 화면이 저장된 복사본 없이 받아 `APP_VERSION`과 다르면 새로 고침(로비 5분마다, 손님은 열 때·다시 볼 때·30분마다, 창이 열려 있거나 입력 중·관리자 화면이면 기다림, 같은 버전으로 10분 안에 두 번 새로 고치지 않음). **배포할 때마다 `APP_VERSION`과 같게.**
 - `academy/index.html`: **학원 로비 PC 화면 주소 `room.hyunmusic.com/academy/`**(v0.47.0). `/?academy`로 넘기기만 하는 파일(화면은 `index.html`의 로비 모드).
 - `price/index.html`·`price-embed-snippet.html`: **가격표만 보이는 페이지 `room.hyunmusic.com/price/`**(v0.49.0, `/?price`로 넘김)와 블로그·홈페이지에 붙여 넣는 iframe 코드(실시간 가격, 높이 자동).
 - `imweb-snippet.html`: 아임웹 코드 칸에 붙여 넣는 코드(iframe + 스크립트). 예약 화면 → 아임웹: 높이(`drum-room-height`), 맨 위로(`drum-room-top`), 위치 요청(`drum-room-ask`), 보이게 스크롤(`drum-room-need`) — `https://room.hyunmusic.com`에서 온 것만 받음. 아임웹 → 예약 화면: 칸 위치(`drum-room-view`). **이 파일을 바꾸면 사용자가 아임웹 코드 칸을 다시 바꿔야 한다.**
@@ -45,7 +45,8 @@
 - `.github/workflows/keepalive.yml`: **Supabase 무료 플랜 멈춤 방지(2026-11-03, 사용자 요청).** 매일 00:23(서울) GitHub Actions가 공개 `public_board`를 한 번 읽기만 함(공개용 키만, 데이터 변경 없음), 실패하면 빨간 실패로 표시. Actions 탭에서 [Run workflow]로 직접 실행 가능. 저장소에 60일 변경이 없으면 GitHub가 멈출 수 있음 → Actions 탭에서 Enable workflow. Supabase가 이미 멈췄으면 이것으로 살아나지 않음(대시보드 Resume project, 멈춘 뒤 90일 안).
 - `prototype.html`: 서버 없는 프로토타입(v0.13.6에서 멈춤, 모의 서버가 브라우저 안에 있음). 화면·규칙의 옛 기준으로만 참고한다.
 - `fonts/`: **화면 글꼴 페이퍼로지(Paperlogy)**(v0.60.0) `Paperlogy-4Regular`~`7Bold.woff2`(굵기 4개, 각 약 160KB, v0.60.1·v0.60.2에서 9Black·8ExtraBold 삭제)와 라이선스 `OFL.txt`(SIL OFL 1.1 — 글꼴 파일과 함께 재배포 가능, 파일 단독 판매 금지, 라이선스 글을 함께 둘 것). `index.html`이 `/fonts/…`로 직접 불러옴(`@font-face`, 4Regular만 미리 받기 `preload`). 출처: 글꼴 파일 안 정보(© 2024 PT&, 이주임, 한글 G마켓산스·라틴 Montserrat), 웹 폰트 파일은 github.com/fonts-archive/Paperlogy. **지우지 말 것**(지우면 기기 기본 글꼴로 보임).
-- `favicon-32.png`·`icon-192.png`·`icon-512.png`·`apple-touch-icon.png`·`favicon.svg`: 파비콘·홈 화면 아이콘(v0.39.6, 달력 + B1).
+- `manifest.webmanifest`: **홈 화면 앱 설치(PWA, v1.3.0)** 설정(이름 "B1 연습실", standalone). 홈 화면 맨 아래 [홈 화면에 앱으로 설치](`openInstall`, 기기별 안내 창). 서비스 워커 없음.
+- `favicon-32.png`(탭, 바깥 투명)·`icon-192.png`·`icon-512.png`·`apple-touch-icon.png`(흰 바탕 꽉 찬 정사각형, v1.3.0)·`icon-maskable-192/512.png`(안드로이드 잘림 대비 여백 큼)·`favicon.svg`: 달력 + B1. **아이콘을 바꾸면 모든 페이지 머리와 manifest 안의 `?v=` 숫자를 올린다**(지금 3).
 - `logo.png`: 학원 로고 원본(프로토타입에는 260px로 줄여 base64로 내장). **v0.79.0부터 실제 화면(`index.html`)에는 학원 로고를 쓰지 않음**(사용자 요청: 메인 제목 "부평역 B1 드럼・음악연습실", 재원생 예약 카드·가격표는 🎓, 가격표 재원생 칸 이름 "🎓 현실용음악학원 제휴 할인").
 - `.gitignore`: `.env` 등 비밀 키 파일을 커밋에서 제외.
 - `.env.example`: 필요한 설정 값의 이름만 적은 견본(실제 키 없음).
