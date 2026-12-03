@@ -369,6 +369,10 @@ select:focus-visible{outline:3px solid var(--accent-strong);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.sheet.done *{animation:none!important;opacity:1}.ck circle,.ck path{stroke-dashoffset:0}.conf{display:none}}
 .hidden{display:none!important}
 .ver{font-size:11px;color:var(--sub);margin:0;letter-spacing:.02em}
+.verbox{display:flex;align-items:center;gap:2px;flex:none} /* 버전 왼쪽 톱니바퀴 = 관리자 화면(v1.4.0) */
+.gearbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:0;padding:0;border:0;background:none;color:var(--sub);border-radius:50%;cursor:pointer;opacity:.75}
+.gearbtn:hover,.gearbtn:focus-visible{opacity:1;background:var(--line)}
+body.lobby .gearbtn{display:none}
 /* 맨 아래 오른쪽: 버전 + 관리자 페이지 아이콘(v0.16.6) */
 /* 데스크탑 관리자 레이아웃(v0.66.0): 같은 주소, 화면 폭 1024px 이상 + 로그인한 관리자 화면에서만. 휴대폰은 그대로 */
 .mgnav .mgout{display:none}.mgtopout{display:none}
@@ -680,7 +684,7 @@ body.priceonly .wrap{max-width:820px;padding:8px 8px 8px}
     </div>
     <div id="adminPane" class="hidden"></div>
   </section>
-  <div class="foot"><div class="addr"><div class="al"><span>주소 : 인천광역시 부평구 동수북로158번길 3, 수경빌딩 지하1층</span><button type="button" class="abtn" id="addrCopy" data-addr="인천광역시 부평구 동수북로158번길 3, 수경빌딩 지하1층">주소 복사</button></div></div><p class="ver" id="ver"></p></div>
+  <div class="foot"><div class="addr"><div class="al"><span>주소 : 인천광역시 부평구 동수북로158번길 3, 수경빌딩 지하1층</span><button type="button" class="abtn" id="addrCopy" data-addr="인천광역시 부평구 동수북로158번길 3, 수경빌딩 지하1층">주소 복사</button></div></div><div class="verbox"><button type="button" class="gearbtn" id="gearBtn" aria-label="관리자 화면" title="관리자"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><p class="ver" id="ver"></p></div></div>
 </div>
 
 
@@ -691,7 +695,7 @@ body.priceonly .wrap{max-width:820px;padding:8px 8px 8px}
 <script>
 "use strict";
 /* 화면 버전: 프런트엔드를 고칠 때마다 올립니다(작은 수정은 마지막 숫자, 기능 추가는 가운데 숫자). */
-const APP_VERSION="v1.3.1"; // version.json의 "v"도 같게 올릴 것(v0.90.0: 새 버전 자동 확인)
+const APP_VERSION="v1.4.0"; // version.json의 "v"도 같게 올릴 것(v0.90.0: 새 버전 자동 확인)
 const PAGE_TITLE="부평역 B1 드럼・음악연습실 예약"; // 탭 제목(v0.56.2). 앞에 (관리자)·(이용료)·(학원용)이 붙음
 if(/[?&]academy(=|&|$)/.test(location.search))document.title="(로비용) "+PAGE_TITLE;
 /* Supabase 연결 정보: 공개용 주소와 공개용 키(Publishable)만 넣습니다. secret·service_role 키는 절대 넣지 않습니다.
@@ -3414,6 +3418,7 @@ function priceOnlyInit(){
 }
 /* ===== 시작 ===== */
 $("#ver").textContent=APP_VERSION;
+$("#gearBtn").onclick=()=>{if(location.hash!=="#admin")history.replaceState(null,"","#admin");go("admin");window.scrollTo(0,0)}; // v1.4.0: 버전 왼쪽 톱니바퀴 → 관리자 화면
 $("#addrCopy").onclick=async()=>{const b=$("#addrCopy"),ok=await copyText(b.dataset.addr);b.textContent=ok?"복사했습니다":"복사 실패";setTimeout(()=>{b.textContent="주소 복사"},2000)}; // 푸터 주소 복사(v0.40.6)
 if(PRICE_ONLY)priceOnlyInit();else{renderBook();refreshBook()}
 if(LOBBY&&!PRICE_ONLY)lobbyInit();
