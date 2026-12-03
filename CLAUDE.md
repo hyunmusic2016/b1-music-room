@@ -37,7 +37,7 @@
 ## 폴더 구조
 
 - `index.html`: **실제 서비스 화면(v0.14.0부터).** Supabase에 연결(공개용 주소·Publishable 키만 포함, `supabase-js@2.117.0` CDN 고정). 주소 **`https://room.hyunmusic.com/`**(관리자 `https://room.hyunmusic.com/#admin`, 2026-11-03부터 개인 도메인, GitHub Pages + 저장소의 `CNAME` 파일 — 지우지 말 것). **앞으로 화면 수정은 이 파일에 한다.**
-- `version.json`: **새 버전 자동 확인용**(v0.90.0) `{"v":"v1.4.1"}`. 화면이 저장된 복사본 없이 받아 `APP_VERSION`과 다르면 새로 고침(로비 5분마다, 손님은 열 때·다시 볼 때·30분마다, 창이 열려 있거나 입력 중·관리자 화면이면 기다림, 같은 버전으로 10분 안에 두 번 새로 고치지 않음). **배포할 때마다 `APP_VERSION`과 같게.**
+- `version.json`: **새 버전 자동 확인용**(v0.90.0) `{"v":"v1.5.0"}`. 화면이 저장된 복사본 없이 받아 `APP_VERSION`과 다르면 새로 고침(로비 5분마다, 손님은 열 때·다시 볼 때·30분마다, 창이 열려 있거나 입력 중·관리자 화면이면 기다림, 같은 버전으로 10분 안에 두 번 새로 고치지 않음). **배포할 때마다 `APP_VERSION`과 같게.**
 - `academy/index.html`: **학원 로비 PC 화면 주소 `room.hyunmusic.com/academy/`**(v0.47.0). `/?academy`로 넘기기만 하는 파일(화면은 `index.html`의 로비 모드).
 - `price/index.html`·`price-embed-snippet.html`: **가격표만 보이는 페이지 `room.hyunmusic.com/price/`**(v0.49.0, `/?price`로 넘김)와 블로그·홈페이지에 붙여 넣는 iframe 코드(실시간 가격, 높이 자동).
 - `imweb-snippet.html`: 아임웹 코드 칸에 붙여 넣는 코드(iframe + 스크립트). 예약 화면 → 아임웹: 높이(`drum-room-height`), 맨 위로(`drum-room-top`), 위치 요청(`drum-room-ask`), 보이게 스크롤(`drum-room-need`) — `https://room.hyunmusic.com`에서 온 것만 받음. 아임웹 → 예약 화면: 칸 위치(`drum-room-view`). **이 파일을 바꾸면 사용자가 아임웹 코드 칸을 다시 바꿔야 한다.**
