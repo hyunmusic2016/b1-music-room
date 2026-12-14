@@ -295,6 +295,9 @@ body.alog .topbar,body.alog #v-admin>h2{display:none} /* 관리자 로그인 화
 .myres.adm .mi{flex:1;min-width:0}
 .myres.adm .mn{margin-top:2px}.myres.adm .mn .nm{font-size:16px;font-weight:800;margin-right:2px}.myres.adm .mn .badge{font-size:11px;vertical-align:2px}
 .myres.adm .mb{flex-direction:column;align-items:stretch;flex:none}
+.myres.mgby{position:relative;border-style:dashed;border-color:#5b95cc}
+.mgrib{position:absolute;top:-1px;right:12px;background:#5b95cc;color:#fff;font-size:11px;font-weight:800;line-height:1.5;padding:1px 8px 2px;border-radius:0 0 7px 7px}
+.myres.mgby .mb{margin-top:10px}
 details.hist.unpaidbox>summary{color:var(--danger)}
 .myres .note{flex-basis:100%;font-size:12px;color:var(--sub)}
 .part .cnt{font-size:13px;font-weight:700;color:var(--sub);margin-left:4px}
@@ -701,7 +704,7 @@ body.priceonly .wrap{max-width:820px;padding:8px 8px 8px}
 <script>
 "use strict";
 /* 화면 버전: 프런트엔드를 고칠 때마다 올립니다(작은 수정은 마지막 숫자, 기능 추가는 가운데 숫자). */
-const APP_VERSION="v1.5.0"; // version.json의 "v"도 같게 올릴 것(v0.90.0: 새 버전 자동 확인)
+const APP_VERSION="v1.6.0"; // version.json의 "v"도 같게 올릴 것(v0.90.0: 새 버전 자동 확인)
 const PAGE_TITLE="부평역 B1 드럼・음악연습실 예약"; // 탭 제목(v0.56.2). 앞에 (관리자)·(이용료)·(학원용)이 붙음
 if(/[?&]academy(=|&|$)/.test(location.search))document.title="(로비용) "+PAGE_TITLE;
 /* Supabase 연결 정보: 공개용 주소와 공개용 키(Publishable)만 넣습니다. secret·service_role 키는 절대 넣지 않습니다.
@@ -3292,7 +3295,8 @@ function resItem(r){
   // v0.39.4 배치: 1줄 오늘/내일·날짜(요일) / 2줄 시간 / 3줄 이름 + 배지, 오른쪽에 [입금 확인]·[취소] 순서. 날짜 색은 v0.38.6과 같음
   const ds=allowedDates(),dw=r.date===ds[0]?'오늘':r.date===ds[1]?'내일':'';
   const btns=r.status==="confirmed"?payBtns(r)+(!r.ended?'<button class="btn danger small" data-ac="'+r.id+'">취소</button>':''):'';
-  return '<div class="myres adm'+(r.date===ds[1]?' tmr':'')+'"><div class="mi"'+(done?' style="opacity:.6"':'')+'><div class="md">'+(dw?'<span class="dw">'+dw+'</span>':'')+dateLabel(r.date)+'</div>'+
+  // v1.6.0: 관리자가 잡은 예약(by_admin, 슈퍼패스 포함)은 점선 테두리 + 오른쪽 위 "관리자 예약" 리본(C안)
+  return '<div class="myres adm'+(r.date===ds[1]?' tmr':'')+(r.by_admin?' mgby':'')+'">'+(r.by_admin?'<span class="mgrib">관리자 예약</span>':'')+'<div class="mi"'+(done?' style="opacity:.6"':'')+'><div class="md">'+(dw?'<span class="dw">'+dw+'</span>':'')+dateLabel(r.date)+'</div>'+
     '<div class="mt">'+hourLabel(r.hour)+'</div>'+
     '<div class="mn"><b class="nm" style="color:'+(r.ext?'var(--ext-text)':'var(--stu-text)')+'">'+esc(r.name)+'</b>'+resBadges(r)+'</div>'+
     (r.reason?'<div class="hint" style="margin-top:2px">'+esc(r.reason)+'</div>':'')+'</div>'+
