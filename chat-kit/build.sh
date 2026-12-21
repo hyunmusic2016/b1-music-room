@@ -13,4 +13,11 @@ for f in chat-kit/1_start_prompt.md chat-kit/2_code_map.md chat-kit/3_server.md 
   cat "$f"
 done
 } > chat-kit/b1_chat_kit.md
-wc -c chat-kit/b1_chat_kit.md
+# 가벼운 묶음(무료 요금제용): 시작 프롬프트 + 코드 지도 + 서버 자료만
+{
+echo "# B1 연습실 예약 사이트 — 일반 대화용 가벼운 자료(무료 요금제용)"
+echo
+echo "만든 날: $(date +%F), 화면 버전: $(grep -oE '"v":"[^"]+"' version.json | cut -d'"' -f4)"
+for f in chat-kit/1_start_prompt.md chat-kit/2_code_map.md chat-kit/3_server.md; do echo; echo; cat "$f"; done
+} > chat-kit/b1_chat_kit_lite.md
+wc -c chat-kit/b1_chat_kit.md chat-kit/b1_chat_kit_lite.md

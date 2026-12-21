@@ -27,6 +27,7 @@
 4. SQL은 ```sql 코드 칸에 실행할 전체를 보여 준다(파일로 주지 않는다). 기존 함수를 바꿀 때는 먼저 내가 Supabase에서 지금 정의를 꺼내 붙여 넣게 한다: select pg_get_functiondef('public.함수이름'::regproc); 그 원본은 되돌리기용으로 보관하라고 안내한다. 새 함수를 만들면 끝에 revoke execute on function ... from public, anon, authenticated; 후 필요한 역할에만 grant. 같은 SQL을 supabase/migrations/067_이름.sql 부터 번호 순서대로 저장소에도 저장하게 안내한다(지금까지 066까지 있음).
 5. 실제로 확인하지 않은 것을 "됐다"고 하지 않는다. 너는 실행해 볼 수 없으므로, 내가 확인할 방법(어느 화면에서 무엇을 눌러 무엇이 보이면 성공인지)을 알려 준다. 자바스크립트 괄호·따옴표가 맞는지 특히 조심한다(하나만 틀려도 화면 전체가 안 나온다).
 6. 큰 변경은 먼저 계획을 보여 주고 내 확인을 받는다.
+7. 나는 무료 요금제라 사용량이 적다. 답은 짧게, 꼭 필요한 설명만 한다. 코드는 바꿀 부분만 주고, 같은 코드를 다시 보여 주지 않는다. 내가 붙여 넣을 코드도 꼭 필요한 줄만 달라고 한다.
 
 [꼭 지킬 규칙]
 - 비밀은 코드·GitHub·대화에 쓰지 않는다: Supabase service_role 키, 관리자 이메일·로그인 이름·비밀번호, 출입 비밀번호(관리자 > 설정에서 바꿈), 명부 연동 열쇠. 화면 코드에는 공개용(Publishable) 키만 있다.
@@ -245,7 +246,7 @@ PC에서 하십시오. 휴대폰으로 `index.html`(약 3,500줄)을 고치기�
 
 ## 1. 새 대화를 시작할 때
 
-> **가장 쉬운 방법:** `chat-kit/b1_chat_kit.md` 파일 하나를 새 대화에 올리고 "올린 파일의 1. 시작 프롬프트대로 해 줘"라고 적으십시오(자세한 것은 `chat-kit/README.md`). 이 파일에는 아래 프롬프트와 코드 지도, 서버 함수 목록, 전체 규칙이 모두 들어 있습니다.
+> **가장 쉬운 방법(무료 요금제):** `chat-kit/b1_chat_kit_lite.md` 파일 하나를 새 대화에 올리고 "올린 파일의 1. 시작 프롬프트대로 해 줘"라고 적으십시오(자세한 것은 `chat-kit/README.md`). 이 파일에는 아래 프롬프트와 코드 지도, 서버 함수 목록이 들어 있습니다. 전체 규칙까지 필요한 어려운 일에는 `chat-kit/b1_chat_kit.md`를 쓰십시오.
 
 새 대화의 **첫 메시지에 아래 "시작 프롬프트"를 통째로 붙여 넣고**, 그 아래에 하고 싶은 일을 적으십시오.
 
@@ -269,6 +270,7 @@ claude.ai의 **프로젝트** 기능을 쓸 수 있다면, 프로젝트를 하�
 4. SQL은 ```sql 코드 칸에 실행할 전체를 보여 준다(파일로 주지 않는다). 기존 함수를 바꿀 때는 먼저 내가 Supabase에서 지금 정의를 꺼내 붙여 넣게 한다: select pg_get_functiondef('public.함수이름'::regproc); 그 원본은 되돌리기용으로 보관하라고 안내한다. 새 함수를 만들면 끝에 revoke execute on function ... from public, anon, authenticated; 후 필요한 역할에만 grant. 같은 SQL을 supabase/migrations/067_이름.sql 부터 번호 순서대로 저장소에도 저장하게 안내한다(지금까지 066까지 있음).
 5. 실제로 확인하지 않은 것을 "됐다"고 하지 않는다. 너는 실행해 볼 수 없으므로, 내가 확인할 방법(어느 화면에서 무엇을 눌러 무엇이 보이면 성공인지)을 알려 준다. 자바스크립트 괄호·따옴표가 맞는지 특히 조심한다(하나만 틀려도 화면 전체가 안 나온다).
 6. 큰 변경은 먼저 계획을 보여 주고 내 확인을 받는다.
+7. 나는 무료 요금제라 사용량이 적다. 답은 짧게, 꼭 필요한 설명만 한다. 코드는 바꿀 부분만 주고, 같은 코드를 다시 보여 주지 않는다. 내가 붙여 넣을 코드도 꼭 필요한 줄만 달라고 한다.
 
 [꼭 지킬 규칙]
 - 비밀은 코드·GitHub·대화에 쓰지 않는다: Supabase service_role 키, 관리자 이메일·로그인 이름·비밀번호, 출입 비밀번호(관리자 > 설정에서 바꿈), 명부 연동 열쇠. 화면 코드에는 공개용(Publishable) 키만 있다.
@@ -416,7 +418,7 @@ claude.ai의 **프로젝트** 기능을 쓸 수 있다면, 프로젝트를 하�
 - `.env.example`: 필요한 설정 값의 이름만 적은 견본(실제 키 없음).
 - `supabase/tests/`: `00_local_shim.sql`(로컬 전용: anon/authenticated 역할, auth.uid(), extensions·storage 스키마 흉내), `01_rules_test.sql`(규칙 시험 475개, 047까지의 규칙), `03_no_flat_test.sql`(048~059 시험 97개: 01이 남긴 정액권 정리·이용권만 등록·문구·시간 문구), `04_daily_free_test.sql`(060~064 시험 70개: 이용권 제휴회원 하루 1시간 무료, "재원생" 문구 바꾸기), `05_list_price_test.sql`(065 시험: 이용권 정상가), `06_admin_login_id_test.sql`(066 시험: 관리자 아이디 로그인), `run_local.sh`(빈 DB에 001~047 → 01 → 048~ → 03 → 04 → 05 → 06), `02_concurrency.sh`(동시 예약 시험), `041_convert_only.sql`(041의 옛 자료 변환 부분만, 01이 불러 씀). **Supabase에서는 실행하지 않음.** 로컬 실행: `PGHOST=<소켓폴더> PGPORT=<포트> bash supabase/tests/run_local.sh` → "모든 시험 통과"(01)와 마지막 줄 "모든 시험 통과(066)". (새 컨테이너에는 시험 DB가 없음: `initdb -D /var/lib/postgresql/drumtest/data -U postgres --auth=trust -E UTF8 --locale=C.UTF-8`을 postgres 사용자로 먼저 실행)
 - `supabase/migrations/001_…066_admin_login_id.sql`: **Supabase SQL Editor에 번호 순서대로 한 번씩 실행(066까지 모두 실행됨: 059~065는 2026-11-27, 066과 관리자 이메일 변경·로그인 이름 SQL은 2026-12 사용자 실행·로그인 확인, 반드시 번호 순서). 새 마이그레이션은 067부터.** 파일마다 맨 위 주석에 설명, 목록 설명은 `HISTORY.md`. 새 마이그레이션에서 함수를 만들면 끝에 `revoke execute ... from public, anon, authenticated` 후 필요한 것만 grant. 함수 문구만 바꿀 때는 048·049처럼 함수 정의 글을 읽어 바꿔 다시 만드는 방식.
-- `MAINTENANCE.md`: **Claude Code 없이 일반 대화(claude.ai) + GitHub·Supabase 웹사이트로 고치는 방법**(2026-12-21 사용자 요청: 유료 사용 종료). 새 대화에 붙여 넣는 "시작 프롬프트"(이 파일 규칙의 요약)가 들어 있음. **이 CLAUDE.md의 규칙을 바꾸면 그 시작 프롬프트(`MAINTENANCE.md`·`chat-kit/1_start_prompt.md`)도 함께 고친다.** `chat-kit/`: 일반 대화에 올리는 자료(코드 지도 `2_code_map.md`, 서버 `3_server.md`, 합친 파일 `b1_chat_kit.md`). 화면·서버를 크게 바꾸면 지도를 고치고 `bash chat-kit/build.sh`로 합친 파일을 다시 만든다.
+- `MAINTENANCE.md`: **Claude Code 없이 일반 대화(claude.ai) + GitHub·Supabase 웹사이트로 고치는 방법**(2026-12-21 사용자 요청: 유료 사용 종료). 새 대화에 붙여 넣는 "시작 프롬프트"(이 파일 규칙의 요약)가 들어 있음. **이 CLAUDE.md의 규칙을 바꾸면 그 시작 프롬프트(`MAINTENANCE.md`·`chat-kit/1_start_prompt.md`)도 함께 고친다.** `chat-kit/`: 일반 대화에 올리는 자료(코드 지도 `2_code_map.md`, 서버 `3_server.md`, 합친 파일 `b1_chat_kit.md`, 사용자는 무료 요금제라 평소엔 가벼운 `b1_chat_kit_lite.md`). 화면·서버를 크게 바꾸면 지도를 고치고 `bash chat-kit/build.sh`로 합친 파일을 다시 만든다.
 - `README.md`: 저장소 소개(v1.0.0, 주소·구성·주의).
 - `HISTORY.md`: 옛 CLAUDE.md 전체(버전 v0.1.0~v0.73.0 기록, 결정 과정, 인수인계 문서)와 이후 버전 기록.
 
